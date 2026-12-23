@@ -1,0 +1,125 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: #2563eb;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+  top: 0;
+  z-index: 1000;
+}
+
+/* الشعار */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
+/* قائمة التنقل - ألوان متاجر إلكترونية عصرية على خلفية داكنة */
+nav {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+/* خط سفلي بلون كهرماني دافئ يبرز فوق الأزرق الداكن */
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background-color: #fbbf24;
+  transition: width 0.28s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: #ffffff;
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+  width: 100%;
+}
+
+/* أيقونات السلة والحساب المتناسقة مع الهيدر */
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.user-actions a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.user-actions a:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+/* شارة عداد السلة بلون مميز للتحويلات (CTA) */
+.user-actions a span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  background-color: #fbbf24;
+  color: #1e293b;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+/* التجاوب مع شاشات الهواتف (Responsive) */
+@media (max-width: 768px) {
+  header {
+    padding: 0.8rem 4%;
+  }
+
+  nav ul {
+    gap: 1.2rem;
+  }
+
+  nav a {
+    font-size: 0.95rem;
+  }
+
+  .user-actions {
+    gap: 0.5rem;
+  }
+}

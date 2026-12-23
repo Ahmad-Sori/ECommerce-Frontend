@@ -1,0 +1,363 @@
+:root {
+  /* الألوان */
+  --bg-surface: #ffffff;
+  --bg-muted: #f9fafb;
+  --bg-placeholder: #f3f4f6;
+  --bg-hover-subtle: #f3f4f6;
+  --bg-danger-hover: #fef2f2;
+
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --text-accent: #059669;
+  --text-danger: #dc2626;
+  --text-on-accent: #ffffff;
+
+  --border-light: #e5e7eb;
+  --border-default: #d1d5db;
+  --border-hover: #9ca3af;
+  --border-accent: #059669;
+  --border-accent-hover: #047857;
+  --border-danger-subtle: #fca5a5;
+  --border-danger: #dc2626;
+
+  /* الأطوال والمسافات */
+  --list-max-width: 920px;
+  --list-padding: 1.5rem;
+  --list-gap: 1rem;
+
+  --card-padding-y: 1.15rem;
+  --card-padding-x: 1.25rem;
+  --card-gap-y: 0.85rem;
+  --card-gap-x: 1.25rem;
+  --card-col-image: 200px;
+  --card-col-image-mobile: 96px;
+
+  --image-width: 192px;
+  --image-width-mobile: 96px;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.45rem;
+  --space-md: 0.5rem;
+  --space-lg: 0.65rem;
+  --space-xl: 0.85rem;
+
+  --btn-qty-size: 30px;
+  --count-min-width: 1.75rem;
+  --promo-input-width: 120px;
+  --promo-input-min-width-mobile: 120px;
+
+  --btn-padding-y: 0.5rem;
+  --btn-padding-x: 0.85rem;
+  --promo-btn-padding-y: 0.45rem;
+  --promo-btn-padding-x: 0.85rem;
+
+  --border-width: 1px;
+  --breakpoint-mobile: 720px;
+
+  /* الحواف والظلال */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-btn-sm: 6px;
+
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.07);
+
+  --transition-fast: 0.2s ease;
+}
+
+/* بطاقة أفقية مقسّمة لصفين لراحة العين وتجنب الازدحام */
+.cart-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--card-col-image) 1fr auto;
+  grid-template-areas:
+    "image info actions"
+    "image controls controls";
+  align-items: center;
+  justify-items: center;
+  gap: var(--card-gap-y) var(--card-gap-x);
+  padding: var(--card-padding-y) var(--card-padding-x);
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-light);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.cart-item:hover {
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.cart-item-image {
+  grid-area: image;
+  align-self: start;
+  margin: 0;
+  width: var(--image-width);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-placeholder);
+}
+
+.cart-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cart-item-info {
+  grid-area: info;
+  min-width: 0;
+}
+
+.cart-item-title {
+  margin: 0 0 var(--space-xs);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.cart-item .description {
+  margin: 0 0 var(--space-md);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.cart-item .price {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* الصف السفلي: الكمية وكود الخصم جنباً إلى جنب براحة */
+.quantity-controls,
+.promo-code {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.quantity-controls {
+  grid-area: controls;
+  grid-column: 2 / 4;
+  grid-row: 2;
+  justify-self: start;
+  padding: var(--space-xs);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-control);
+  background-color: var(--bg-muted);
+}
+
+.promo-code {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+}
+
+/* تعديل بسيط لدمج الكمية وكود الخصم في نفس الصف السفلي */
+@supports (grid-template-areas: "a") {
+  .cart-item {
+    grid-template-columns: var(--card-col-image-compact) 1fr auto;
+    grid-template-rows: auto auto;
+    grid-template-areas: none;
+  }
+
+  .cart-item-image {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .cart-item-info {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cart-item-actions {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+  }
+
+  .quantity-controls {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .promo-code {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
+.quantity-controls button {
+  width: var(--btn-qty-size);
+  height: var(--btn-qty-size);
+  border-radius: var(--radius-btn-sm);
+  border: var(--border-width) solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.quantity-controls button:hover {
+  background-color: var(--bg-hover-subtle);
+  border-color: var(--border-hover);
+}
+
+.item-count {
+  min-width: var(--count-min-width);
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.promo-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.promo-input {
+  width: var(--promo-input-width);
+  padding: var(--space-sm) var(--space-lg);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+}
+
+.promo-input:focus {
+  outline: none;
+  border-color: var(--border-accent);
+}
+
+.apply-promo {
+  padding: var(--promo-btn-padding-y) var(--promo-btn-padding-x);
+  border-radius: var(--radius-control);
+  border: var(--border-width) solid var(--border-accent);
+  background-color: var(--text-accent);
+  color: var(--text-on-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.apply-promo:hover {
+  background-color: var(--border-accent-hover);
+  border-color: var(--border-accent-hover);
+}
+
+.cart-item-actions {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.cart-item-actions button {
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--radius-control);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.cart-item-actions .details {
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: var(--border-width) solid var(--border-default);
+}
+
+.cart-item-actions .details:hover {
+  background-color: var(--bg-muted);
+  border-color: var(--border-hover);
+}
+
+.cart-item-actions .remove {
+  background-color: var(--bg-surface);
+  color: var(--text-danger);
+  border: var(--border-width) solid var(--border-danger-subtle);
+}
+
+.cart-item-actions .remove:hover {
+  background-color: var(--bg-danger-hover);
+  border-color: var(--border-danger);
+}
+
+/* شاشات متوسطة وصغيرة */
+@media (max-width: 720px) {
+  .cart-item {
+    grid-template-columns: var(--card-col-image-mobile) 1fr;
+    grid-template-areas:
+      "image info"
+      "controls actions"
+      "promo promo";
+    justify-items: stretch;
+  }
+
+  .cart-item-image {
+    grid-area: image;
+    width: var(--image-width-mobile);
+  }
+
+  .cart-item-info {
+    grid-area: info;
+  }
+
+  .cart-item-actions {
+    grid-area: actions;
+  }
+
+  .cart-item-actions button {
+    flex: 1;
+  }
+
+  .quantity-controls {
+    grid-area: controls;
+    justify-self: start;
+  }
+
+  .promo-code {
+    grid-area: promo;
+    justify-self: stretch;
+    flex-wrap: wrap;
+  }
+
+  .promo-input {
+    flex: 1;
+    min-width: var(--promo-input-min-width-mobile);
+  }
+}
