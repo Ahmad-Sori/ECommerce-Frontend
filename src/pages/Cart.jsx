@@ -1,24 +1,23 @@
 import "./cart.css";
 import CartItem from "../components/cart-item";
-import { useEffect, useState } from "react";
-import useAuth from "../hooks/useAuth";
+import { useEffect } from "react";
+import useCart from "../hooks/useCart";
 
 function Cart() {
-  const { authFetch, loggedUser } = useAuth();
-  const [items, setItems] = useState([]);
+  const {
+    items,
+    setItems,
+    loading,
+    fetchCart,
+    increaseQuantity,
+    decreaseQuantity,
+    removeItem,
+    totalCount,
+    totalPrice,
+  } = useCart();
+
   useEffect(() => {
-    console.log(loggedUser.cartId);
-    authFetch(`https://localhost:7096/api/carts/${loggedUser.cartId}/items`)
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("fetch failed");
-        }
-        return res.json();
-      })
-      .then((data) => {
-        console.log(data);
-        setItems(data.items);
-      });
+    fetchCart();
   }, []);
 
   return (
@@ -27,17 +26,12 @@ function Cart() {
         <div className="cart-summary-info">
           <div className="stat-box">
             <span className="stat-label">Items</span>
-            <span className="stat-value">
-              {items.reduce((sum, item) => sum + item.quantity, 0)}
-            </span>
+            <span className="stat-value">{totalCount}</span>
           </div>
 
           <div className="stat-box">
             <span className="stat-label">Total Price</span>
-            <span className="stat-value price">
-              ${" "}
-              {items.reduce((sum, item) => sum + item.price * item.quantity, 0)}
-            </span>
+            <span className="stat-value price">$ {totalPrice}</span>
           </div>
         </div>
 

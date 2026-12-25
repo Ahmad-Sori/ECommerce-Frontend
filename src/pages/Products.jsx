@@ -1,7 +1,6 @@
 import "./products.css";
 import ProductCard from "../components/product-card";
 import { useState, useEffect } from "react";
-
 function Products() {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState("");

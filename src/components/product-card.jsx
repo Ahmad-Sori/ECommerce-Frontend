@@ -1,10 +1,12 @@
 import { useState } from "react";
 import useAuth from "../hooks/useAuth";
 import "./product-card.css";
+import useCart from "../hooks/useCart";
 
 function ProductCard({ product }) {
   const { id, name, description, price, userId: ownerId } = product;
-  const { loggedUser, authFetch } = useAuth();
+  const { loggedUser } = useAuth();
+  const { addItem } = useCart();
   const [isLoading, setIsLoading] = useState(false);
 
   return (
@@ -24,28 +26,7 @@ function ProductCard({ product }) {
             disabled={loggedUser?.id === ownerId}
             className="add"
             onClick={() => {
-              setIsLoading(true);
-              authFetch(
-                `https://localhost:7096/api/carts/${loggedUser?.cartId}/items/${id}`,
-                {
-                  method: "POST",
-                },
-              )
-                .then((res) => {
-                  if (!res.ok) {
-                    throw new Error(`Request failed with status ${res.status}`);
-                  }
-                  return res.json();
-                })
-                .then((data) => {
-                  console.log(data);
-                })
-                .catch((err) => {
-                  console.log(err.message);
-                })
-                .finally(() => {
-                  setIsLoading(false);
-                });
+              addItem(id);
             }}
           >
             {isLoading ? "Adding to Cart!" : "Add"}

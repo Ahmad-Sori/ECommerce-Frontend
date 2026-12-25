@@ -1,7 +1,19 @@
 import "./header.css";
 import logo from "../assets/logo.png";
 import { NavLink } from "react-router";
+import useCart from "../hooks/useCart";
+import { useEffect } from "react";
+import useAuth from "../hooks/useAuth";
+
 function Header() {
+  const { totalCount, fetchCart } = useCart();
+  const { loggedUser } = useAuth();
+
+  useEffect(() => {
+    if (!loggedUser?.cartId) return;
+    fetchCart().catch(() => {});
+  }, [loggedUser?.cartId]);
+
   return (
     <header>
       <a href="/" className="logo">
@@ -19,7 +31,7 @@ function Header() {
 
       <div className="user-actions">
         <a href="/cart" aria-label="Personal Cart">
-          🛒 <span>(3)</span>
+          🛒 <span>{totalCount}</span>
         </a>
 
         <a href="/account" aria-label="Personal Account">

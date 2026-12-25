@@ -1,14 +1,28 @@
-import catImg from "../assets/cat.jpg";
 import "./cart-item.css";
-function CartItem({ item }) {
-  const { id, title, description, price, quantity, promoCode } = item;
+import useCart from "../hooks/useCart";
+import { useState } from "react";
 
+function CartItem({ item }) {
+  const {
+    id: itemId,
+    title,
+    description,
+    price,
+    quantity,
+    promoCode,
+    discountedPrice,
+  } = item;
+
+  const { increaseQuantity, decreaseQuantity, removeItem, applyPromocode } =
+    useCart();
+
+  const [code, setCode] = useState(promoCode);
   return (
     <>
       <article className="cart-item">
         <figure className="cart-item-image">
           <img
-            src={`https://picsum.photos/seed/product-${id}/400/300`}
+            src={`https://picsum.photos/seed/product-${itemId}/400/300`}
             alt="Title"
           />
         </figure>
@@ -16,7 +30,14 @@ function CartItem({ item }) {
         <div className="cart-item-info">
           <h3 className="cart-item-title">{title}</h3>
           <p className="description">{description}</p>
-          <p className="price">{price}</p>
+          {promoCode ? (
+            <p className="price-row">
+              <del className="price old">{price}</del>
+              <ins className="price">{discountedPrice}</ins>
+            </p>
+          ) : (
+            <p className="price">{price}</p>
+          )}
         </div>
 
         <div className="quantity-controls" aria-label="Item quantity">
@@ -24,6 +45,14 @@ function CartItem({ item }) {
             type="button"
             className="qty-decrease"
             aria-label="Decrease quantity"
+            onClick={() => {
+              if (quantity <= 1) {
+                console.warn("Cant decrease quantity below 1 item");
+                return;
+              }
+
+              decreaseQuantity(itemId);
+            }}
           >
             -
           </button>
@@ -32,6 +61,9 @@ function CartItem({ item }) {
             type="button"
             className="qty-increase"
             aria-label="Increase quantity"
+            onClick={() => {
+              increaseQuantity(itemId);
+            }}
           >
             +
           </button>
@@ -43,16 +75,30 @@ function CartItem({ item }) {
             type="text"
             className="promo-input"
             placeholder="Enter code"
-            value={promoCode ?? ""}
-            onChange={() => {}}
+            value={code ?? ""}
+            onChange={(e) => {
+              setCode(e.target.value.trim());
+            }}
           />
-          <button type="button" className="apply-promo">
+          <button
+            type="button"
+            className="apply-promo"
+            onClick={() => {
+              applyPromocode(itemId, code);
+            }}
+          >
             Apply
           </button>
         </div>
 
         <div className="cart-item-actions">
-          <button type="button" className="remove">
+          <button
+            type="button"
+            className="remove"
+            onClick={() => {
+              removeItem(itemId);
+            }}
+          >
             Remove
           </button>
         </div>
